@@ -1,0 +1,92 @@
+_schema-version: "3.2"
+ID: meli.ptp.ar.taskfinops
+version: 0.0.1
+modules:
+- name: meli.ptp.ar.taskfinops-destination-content
+  type: com.sap.application.content
+  requires:
+  - name: meli.ptp.ar.taskfinops-destination-service
+    parameters:
+      content-target: true
+  - name: meli.ptp.ar.taskfinops_html_repo_host
+    parameters:
+      service-key:
+        name: meli.ptp.ar.taskfinops_html_repo_host-key
+  - name: uaa_meli.ptp.ar.taskfinops
+    parameters:
+      service-key:
+        name: uaa_meli.ptp.ar.taskfinops-key
+  parameters:
+    content:
+      subaccount:
+        destinations:
+        - Name: meli_ptp_ar_taskfinops_meli_ptp_ar_taskfinops_html_repo_host
+          ServiceInstanceName: meli.ptp.ar.taskfinops-html5-app-host-service
+          ServiceKeyName: meli.ptp.ar.taskfinops_html_repo_host-key
+          sap.cloud.service: meli.ptp.ar.taskfinops
+        - Authentication: OAuth2UserTokenExchange
+          Name: meli_ptp_ar_taskfinops_uaa_meli_ptp_ar_taskfinops
+          ServiceInstanceName: meli.ptp.ar.taskfinops-xsuaa-service
+          ServiceKeyName: uaa_meli.ptp.ar.taskfinops-key
+          sap.cloud.service: meli.ptp.ar.taskfinops
+        existing_destinations_policy: ignore
+  build-parameters:
+    no-source: true
+- name: meli.ptp.ar.taskfinops-app-content
+  type: com.sap.application.content
+  path: .
+  requires:
+  - name: meli.ptp.ar.taskfinops_html_repo_host
+    parameters:
+      content-target: true
+  build-parameters:
+    build-result: resources
+    requires:
+    - artifacts:
+      - meliptpartaskfinopsworkflowuimodule.zip
+      name: meliptpartaskfinopsworkflowuimodule
+      target-path: resources/
+- name: meliptpartaskfinopsworkflowuimodule
+  type: html5
+  path: workflow-ui-module
+  build-parameters:
+    build-result: dist
+    builder: custom
+    commands:
+    - npm install
+    - npm run build:cf
+    supported-platforms: []
+resources:
+- name: meli.ptp.ar.taskfinops-destination-service
+  type: org.cloudfoundry.managed-service
+  parameters:
+    config:
+      HTML5Runtime_enabled: true
+      init_data:
+        subaccount:
+          destinations:
+          - Authentication: NoAuthentication
+            Name: ui5
+            ProxyType: Internet
+            Type: HTTP
+            URL: https://ui5.sap.com
+          existing_destinations_policy: update
+      version: 1.0.0
+    service: destination
+    service-name: meli.ptp.ar.taskfinops-destination-service
+    service-plan: lite
+- name: meli.ptp.ar.taskfinops_html_repo_host
+  type: org.cloudfoundry.managed-service
+  parameters:
+    service: html5-apps-repo
+    service-name: meli.ptp.ar.taskfinops-html5-app-host-service
+    service-plan: app-host
+- name: uaa_meli.ptp.ar.taskfinops
+  type: org.cloudfoundry.managed-service
+  parameters:
+    path: ./xs-security.json
+    service: xsuaa
+    service-name: meli.ptp.ar.taskfinops-xsuaa-service
+    service-plan: application
+parameters:
+  deploy_mode: html5-repo

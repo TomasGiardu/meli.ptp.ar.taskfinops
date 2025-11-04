@@ -1,0 +1,152 @@
+{
+    "_version": "1.26.0",
+    "sap.app": {
+        "id": "meli.ptp.ar.taskfinops.workflowuimodule",
+        "type": "application",
+        "i18n": "i18n/i18n.properties",
+        "applicationVersion": {
+            "version": "0.0.1"
+        },
+        "title": "{{appTitle}}",
+        "description": "{{appDescription}}",
+        "resources": "resources.json",
+        "sourceTemplate": {
+            "id": "@sap/generator-fiori:basic",
+            "version": "1.8.4",
+            "toolsId": "e61675ec-15d6-4c48-b014-d448368d85f3"
+        },
+        "dataSources": {
+            "mainService": {
+                "uri": "/sap/opu/odata/",
+                "type": "OData",
+                "settings": {
+                    "annotations": [],
+                    "localUri": "localService/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            }
+        }
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "icons": {
+            "icon": "",
+            "favIcon": "",
+            "phone": "",
+            "phone@2": "",
+            "tablet": "",
+            "tablet@2": ""
+        },
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+        }
+    },
+    "sap.ui5": {
+        "flexEnabled": true,
+        "dependencies": {
+            "minUI5Version": "1.82.2",
+            "libs": {
+                "sap.m": {},
+                "sap.ui.core": {},
+                "sap.f": {},
+                "sap.suite.ui.generic.template": {},
+                "sap.ui.comp": {},
+                "sap.ui.generic.app": {},
+                "sap.ui.table": {},
+                "sap.ushell": {}
+            }
+        },
+        "contentDensities": {
+            "compact": true,
+            "cozy": true
+        },
+        "models": {
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": {
+                    "bundleName": "meli.ptp.ar.taskfinops.workflowuimodule.i18n.i18n"
+                }
+            },
+            "": {
+                "dataSource": "mainService",
+                "preload": true,
+                "settings": {}
+            }
+        },
+        "resources": {
+            "css": [
+                {
+                    "uri": "css/style.css"
+                }
+            ]
+        },
+        "routing": {
+            "config": {
+                "routerClass": "sap.m.routing.Router",
+                "viewType": "XML",
+                "async": true,
+                "viewPath": "meli.ptp.ar.taskfinops.workflowuimodule.view",
+                "controlAggregation": "pages",
+                "controlId": "app",
+                "clearControlAggregation": false
+            },
+            "routes": [
+                {
+                    "name": "Routemelitaskfinops",
+                    "pattern": ":?query:",
+                    "target": [
+                        "Targetmelitaskfinops"
+                    ]
+                }
+            ],
+            "targets": {
+                "Targetmelitaskfinops": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "melitaskfinops",
+                    "viewName": "melitaskfinops"
+                }
+            }
+        },
+        "rootView": {
+            "viewName": "meli.ptp.ar.taskfinops.workflowuimodule.view.App",
+            "type": "XML",
+            "async": true,
+            "id": "App"
+        }
+    },
+    "sap.cloud": {
+        "public": true,
+        "service": "meli.ptp.ar.taskfinops"
+    },
+    
+    "sap.bpa.task": {
+        "_version": "1.0.0",
+        "category": "approval",
+        "outcomes": [
+            { "id": "accept", "label": "Accept" },
+            { "id": "reject", "label": "Reject" }
+        ],
+        "inputs": {
+            "type": "object",
+            "properties": {
+            "campaign_ID": { "type": "string" },
+            "candidate_ID": { "type": "string" },
+            "responseStatus_ID": { "type": "string" }
+            },
+            "required": ["campaign_ID", "candidate_ID", "responseStatus_ID"]
+        },
+        "outputs": {
+            "type": "object",
+            "properties": {
+            "comment": { "type": "string" }
+            },
+            "required": ["comment"]
+        }
+        }
+
+
+}
